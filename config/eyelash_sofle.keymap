@@ -19,7 +19,7 @@
 
 &mmv_input_listener { input-processors = <&zip_xy_scaler 2 1>; };
 
-&msc_input_listener { input-processors = <&zip_scroll_scaler 2 1>; };
+&msc_input_listener { input-processors = <&zip_scroll_scaler 4 1>; };
 
 &msc {
     acceleration-exponent = <0>;      // 0
@@ -94,10 +94,10 @@
 &kp TAB           &kp Q           &kp W           &kp E               &kp R             &kp T        &mmv MOVE_DOWN   &kp Y      &kp U             &kp I                   &kp O             &kp P              &kp BACKSPACE
 &mt LCTRL ESCAPE  &kp A           &kp S           &kp D               &kp F             &kp G        &mmv MOVE_LEFT   &kp H      &kp J             &kp K                   &kp L             &kp SEMI           &kp ENTER
 &kp LSHFT         &mt LEFT_GUI Z  &mt LEFT_ALT X  &mt LEFT_CONTROL C  &mt LEFT_SHIFT V  &kp B        &mmv MOVE_RIGHT  &kp N      &mt LEFT_SHIFT M  &mt LEFT_CONTROL COMMA  &mt LEFT_ALT DOT  &mt LEFT_GUI FSLH  &kp BACKSLASH
-&kp C_MUTE        &mo 9           &kp LEFT_GUI    &mo 6               &mo 5             &kp SPACE    &mkp LCLK        &kp SPACE  &mo 6             &mo 8                   &mkp MB2          &mkp MB1
+&kp C_MUTE        &mo 9           &kp LEFT_GUI    &mo 7               &mo 5             &kp SPACE    &mkp LCLK        &kp SPACE  &mo 6             &mo 8                   &mkp MB2          &mkp MB1
             >;
 
-            sensor-bindings = <&rsr_scroll &rsr_trans>;
+            sensor-bindings = <&rsr_scroll>;
             display-name = "Base";
             label = "Base";
         };
@@ -112,7 +112,7 @@
             >;
 
             display-name = "Game";
-            sensor-bindings = <&rsr_scroll &rsr_trans>;
+            sensor-bindings = <&rsr_scroll>;
             label = "Game";
         };
 
@@ -126,7 +126,7 @@
             >;
 
             display-name = "Game1";
-            sensor-bindings = <&rsr_vol &rsr_trans>;
+            sensor-bindings = <&rsr_vol>;
             label = "Game1";
         };
 
@@ -192,7 +192,7 @@
             >;
 
             display-name = "NAV";
-            sensor-bindings = <&rsr_scroll &rsr_trans>;
+            sensor-bindings = <&rsr_scroll>;
             label = "NAV";
         };
 
@@ -219,7 +219,7 @@
             >;
 
             display-name = "Media";
-            sensor-bindings = <&rsr_vol &rsr_trans>;
+            sensor-bindings = <&rsr_vol>;
             label = "Media";
         };
 
