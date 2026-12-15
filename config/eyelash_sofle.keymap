@@ -44,6 +44,14 @@
             ccw-binding = <&kp C_VOL_DN>;
         };
 
+        rsr_scroll: rsr_scroll {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <5>;
+            cw-binding = <&msc SCRL_DOWN>;
+            ccw-binding = <&msc SCRL_UP>;
+        };
+
         rsr_trans: rsr_trans {
             compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -89,26 +97,26 @@
 &kp C_MUTE        &mo 9           &kp LEFT_GUI    &mo 6               &mo 5             &kp SPACE    &mkp LCLK        &kp SPACE  &mo 6             &mo 8                   &mkp MB2          &mkp MB1
             >;
 
-            sensor-bindings = <&rsr_vol &rsr_trans>;
-            display-name = "LAYER0";
+            sensor-bindings = <&rsr_scroll &rsr_trans>;
+            display-name = "Base";
             label = "Base";
         };
 
-        Game1 {
+        Game {
             bindings = <
-&none           &none  &none  &none         &none      &none    &mmv MOVE_UP     &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5  &kp GRAVE
-&kp TAB         &kp Q  &kp W  &kp E         &kp R      &kp T    &mmv MOVE_DOWN   &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp NUMBER_0  &kp ESCAPE
-&kp LCTRL       &kp A  &kp S  &kp D         &kp F      &kp G    &mmv MOVE_LEFT   &kp E         &kp R         &kp G         &kp C         &kp Q         &kp ENTER
-&kp LEFT_SHIFT  &kp Z  &kp X  &kp C         &kp V      &kp B    &mmv MOVE_RIGHT  &kp V         &kp B         &kp Z         &kp X         &kp T         &kp F5
-&kp C_MUTE      &mo 9  &mo 7  &kp LEFT_ALT  &kp SPACE  &mo 2    &mkp LCLK        &kp SPACE     &mo 4         &mkp MB1      &kp F         &kp H
+&kp NUMBER_1    &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6     &mmv MOVE_UP  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5  &kp GRAVE
+&kp TAB         &kp Q  &kp W  &kp E         &kp R         &kp T         &mmv MOVE_DOWN   &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp NUMBER_0  &kp ESCAPE
+&kp LCTRL       &kp A  &kp S  &kp D         &kp F         &kp G         &mmv MOVE_LEFT   &kp E         &kp R         &kp G         &kp C         &kp Q         &kp ENTER
+&kp LEFT_SHIFT  &kp Z  &kp X  &kp C         &kp V         &kp B         &mmv MOVE_RIGHT  &kp V         &kp B         &kp Z         &kp X         &kp T         &kp F5
+&kp C_MUTE      &mo 9  &mo 7  &kp LEFT_ALT  &kp SPACE     &mo 2         &mkp LCLK        &kp SPACE     &mo 4         &mkp MB1      &kp F         &kp H
             >;
 
-            display-name = "layer1";
-            sensor-bindings = <&rsr_vol &rsr_trans>;
-            label = "Game1";
+            display-name = "Game";
+            sensor-bindings = <&rsr_scroll &rsr_trans>;
+            label = "Game";
         };
 
-        Game2 {
+        Game1 {
             bindings = <
 &trans      &trans        &trans        &trans        &trans        &trans          &mmv MOVE_UP     &trans  &trans  &trans  &trans  &trans  &trans
 &trans      &trans        &trans        &kp NUMBER_0  &kp NUMBER_1  &kp NUMBER_2    &mmv MOVE_DOWN   &trans  &trans  &trans  &trans  &trans  &trans
@@ -117,12 +125,12 @@
 &trans      &trans        &trans        &trans        &trans        &trans          &mkp LCLK        &trans  &trans  &trans  &trans  &trans
             >;
 
-            display-name = "layer2";
+            display-name = "Game1";
             sensor-bindings = <&rsr_vol &rsr_trans>;
-            label = "Game2";
+            label = "Game1";
         };
 
-        Game3 {
+        Game2 {
             bindings = <
 &trans   &trans  &trans  &trans  &trans  &trans       &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &kp F5   &kp Y   &kp U   &kp I   &kp O   &kp P        &trans  &trans  &trans  &trans  &trans  &trans  &trans
@@ -131,10 +139,11 @@
 &trans   &trans  &trans  &trans  &trans  &trans       &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
-            label = "Game3";
+            display-name = "Game2";
+            label = "Game2";
         };
 
-        Game4 {
+        Game3 {
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &kp N6          &kp N7          &kp N8           &kp N9  &kp N0  &trans
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &kp N1          &kp N2          &kp N3           &kp N4  &kp N5  &trans
@@ -143,7 +152,8 @@
 &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans          &trans          &trans           &trans  &trans
             >;
 
-            label = "Game4";
+            display-name = "Game3";
+            label = "Game3";
         };
 
         NUM {
@@ -155,6 +165,7 @@
 &trans  &trans  &trans  &kp N0  &trans  &trans    &trans  &trans  &trans  &kp N0  &trans  &trans
             >;
 
+            display-name = "NUM";
             label = "NUM";
         };
 
@@ -167,6 +178,7 @@
 &trans  &trans           &trans        &trans         &trans            &trans            &trans  &trans             &trans                &trans                 &trans        &trans
             >;
 
+            display-name = "SYM";
             label = "SYM";
         };
 
@@ -179,6 +191,8 @@
 &trans   &trans    &trans    &trans     &trans     &trans       &trans  &trans    &trans     &trans     &trans     &trans
             >;
 
+            display-name = "NAV";
+            sensor-bindings = <&rsr_scroll &rsr_trans>;
             label = "NAV";
         };
 
@@ -191,6 +205,7 @@
 &trans  &trans  &trans   &trans   &trans   &trans    &trans  &trans  &trans          &trans          &trans          &trans
             >;
 
+            display-name = "FN";
             label = "FN";
         };
 
@@ -203,6 +218,8 @@
 &trans  &trans             &trans            &trans           &mo 10  &trans    &trans  &trans        &trans  &trans  &trans  &trans
             >;
 
+            display-name = "Media";
+            sensor-bindings = <&rsr_vol &rsr_trans>;
             label = "Media";
         };
 
@@ -215,6 +232,7 @@
 &trans        &trans        &trans        &trans        &trans        &trans          &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
+            display-name = "Func";
             label = "Func";
         };
     };
